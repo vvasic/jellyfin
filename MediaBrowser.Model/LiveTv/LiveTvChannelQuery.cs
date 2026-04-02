@@ -100,6 +100,8 @@ namespace MediaBrowser.Model.LiveTv
 
         public bool? IsSeries { get; set; }
 
+        public string ChannelGroup { get; set; }
+
         public ItemSortBy[] SortBy { get; set; }
 
         /// <summary>

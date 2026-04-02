@@ -138,6 +138,7 @@ public class LiveTvController : BaseJellyfinApiController
     /// <param name="sortOrder">Optional. Sort order.</param>
     /// <param name="enableFavoriteSorting">Optional. Incorporate favorite and like status into channel sorting.</param>
     /// <param name="addCurrentProgram">Optional. Adds current program info to each channel.</param>
+    /// <param name="channelGroup">Optional. Filter by channel group name.</param>
     /// <response code="200">Available live tv channels returned.</response>
     /// <returns>
     /// An <see cref="OkResult"/> containing the resulting available live tv channels.
@@ -166,7 +167,8 @@ public class LiveTvController : BaseJellyfinApiController
         [FromQuery, ModelBinder(typeof(CommaDelimitedCollectionModelBinder))] ItemSortBy[] sortBy,
         [FromQuery] SortOrder? sortOrder,
         [FromQuery] bool enableFavoriteSorting = false,
-        [FromQuery] bool addCurrentProgram = true)
+        [FromQuery] bool addCurrentProgram = true,
+        [FromQuery] string? channelGroup = null)
     {
         userId = RequestHelpers.GetUserId(User, userId);
         var dtoOptions = new DtoOptions { Fields = fields }
@@ -188,6 +190,7 @@ public class LiveTvController : BaseJellyfinApiController
                 IsNews = isNews,
                 IsKids = isKids,
                 IsSports = isSports,
+                ChannelGroup = channelGroup,
                 SortBy = sortBy,
                 SortOrder = sortOrder ?? SortOrder.Ascending,
                 AddCurrentProgram = addCurrentProgram

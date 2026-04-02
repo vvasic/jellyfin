@@ -36,6 +36,12 @@ namespace MediaBrowser.Controller.LiveTv
         public string Number { get; set; }
 
         /// <summary>
+        /// Gets or sets the channel group (M3U group-title).
+        /// </summary>
+        /// <value>The channel group.</value>
+        public string ChannelGroup { get; set; }
+
+        /// <summary>
         /// Gets or sets the type of the channel.
         /// </summary>
         /// <value>The type of the channel.</value>

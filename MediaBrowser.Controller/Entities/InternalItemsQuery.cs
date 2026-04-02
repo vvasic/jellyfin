@@ -210,6 +210,8 @@ namespace MediaBrowser.Controller.Entities
 
         public bool? IsSeries { get; set; }
 
+        public string? ChannelGroup { get; set; }
+
         public int? MinIndexNumber { get; set; }
 
         /// <summary>

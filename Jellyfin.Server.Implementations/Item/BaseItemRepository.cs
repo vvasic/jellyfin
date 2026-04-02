@@ -931,6 +931,7 @@ public sealed class BaseItemRepository
         if (dto is LiveTvChannel liveTvChannel)
         {
             liveTvChannel.ServiceName = entity.ExternalServiceId;
+            liveTvChannel.ChannelGroup = entity.ChannelGroup;
         }
 
         if (dto is Trailer trailer)
@@ -1101,6 +1102,7 @@ public sealed class BaseItemRepository
         if (dto is LiveTvChannel liveTvChannel)
         {
             entity.ExternalServiceId = liveTvChannel.ServiceName;
+            entity.ChannelGroup = liveTvChannel.ChannelGroup;
         }
 
         if (dto is Video video)
@@ -1782,6 +1784,11 @@ public sealed class BaseItemRepository
         if (filter.IsSeries.HasValue)
         {
             baseQuery = baseQuery.Where(e => e.IsSeries == filter.IsSeries);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ChannelGroup))
+        {
+            baseQuery = baseQuery.Where(e => e.ChannelGroup == filter.ChannelGroup);
         }
 
         if (filter.IsSports.HasValue)

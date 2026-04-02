@@ -125,6 +125,7 @@ namespace Jellyfin.LiveTv
                 IsKids = query.IsKids,
                 IsSports = query.IsSports,
                 IsSeries = query.IsSeries,
+                ChannelGroup = query.ChannelGroup,
                 IncludeItemTypes = [BaseItemKind.LiveTvChannel],
                 TopParentIds = [topFolder.Id],
                 IsFavorite = query.IsFavorite,
@@ -980,6 +981,7 @@ namespace Jellyfin.LiveTv
             {
                 dto.Number = channel.Number;
                 dto.ChannelNumber = channel.Number;
+                dto.ChannelGroup = channel.ChannelGroup;
                 dto.ChannelType = channel.ChannelType;
 
                 currentChannelsDict[dto.Id] = dto;

@@ -406,6 +406,12 @@ public class GuideManager : IGuideManager
             item.Tags = channelInfo.Tags;
         }
 
+        if (!string.Equals(channelInfo.ChannelGroup, item.ChannelGroup, StringComparison.Ordinal))
+        {
+            isNew = true;
+            item.ChannelGroup = channelInfo.ChannelGroup;
+        }
+
         if (!item.ParentId.Equals(parentFolderId))
         {
             isNew = true;

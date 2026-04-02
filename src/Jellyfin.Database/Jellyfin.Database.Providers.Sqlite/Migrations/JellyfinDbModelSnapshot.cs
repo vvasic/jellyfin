@@ -162,6 +162,9 @@ namespace Jellyfin.Server.Implementations.Migrations
                     b.Property<Guid?>("ChannelId")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ChannelGroup")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("CleanName")
                         .HasColumnType("TEXT");
 
